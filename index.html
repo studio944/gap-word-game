@@ -3,72 +3,14 @@
 <meta name="claude:search" content="A playable two-player word game mockup. Ten rows each show two letters with a gap between them; players fill the gap from their own rack and extend either end to make a word. Bright yellow tabletop with chunky letter tiles, a coral and a blue player, and a computer or same-device opponent. Rows can be stolen by adding two or more letters to the word there, and lines of rows earn a bonus. Each hand is split into vowels and consonants, and each player can switch, expand and collapse one row per game. Animated cards teach new players the rules. Similar to Scrabble or other tile word games.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap">
-<style>
-:root{color-scheme:light;--bg:#ffc72e;--deep:#f2ae00;--ink:#25143d;--p0:#e23d4b;--p1:#1f5fd6;--tile:#fffdf6;--edge:#d9cba6}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.5 Rubik,system-ui,sans-serif;overflow-x:clip}
-button,select{font:inherit;color:inherit;border:0;cursor:pointer}
-button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
-button:disabled{opacity:.4;cursor:default}
-main{max-width:1160px;margin:auto;padding:14px 16px 32px}
-header{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;margin-bottom:12px}
-h1{font-size:32px;line-height:1.05;font-weight:800;margin:0}
-#game{display:grid;gap:16px}
-@media(min-width:900px){#game{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:start}}
-#board{background:var(--deep);border-radius:24px;padding:14px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;box-shadow:inset 0 5px 0 #d99a00}
-.row{background:none;border-radius:16px;padding:8px 2px 11px;display:flex;justify-content:center;gap:4px;min-height:70px;align-items:center}
-.row:not(:disabled):hover{background:#ffd866}.row.on{background:var(--ink)}
-.row:disabled{opacity:1}
-.t{width:46px;height:48px;border-radius:9px;background:var(--tile);box-shadow:0 5px 0 var(--edge);display:grid;place-items:center;font-weight:800;font-size:27px;line-height:1;text-transform:uppercase;flex:0 1 auto;padding:0;color:var(--ink)}
-.gap{background:#d99a00;box-shadow:inset 0 4px 0 #b88000}
-.done{flex-direction:column;gap:3px}.word{display:flex;gap:2px;max-width:100%}
-.done .t{width:29px;height:33px;font-size:19px;border-radius:6px;color:#fff;box-shadow:none}
-.o0 .t{background:var(--p0)}.o1 .t{background:var(--p1)}.done .t.k{background:var(--ink)}
-.row.done.line0{background:#f7a08f}.row.done.line1{background:#a9c4f5}.row.done.on{background:var(--ink)}.row.done.on small{color:#fff}.row.done.on .t.k{background:var(--bg);color:var(--ink)}.p small{display:block;font-size:13px;font-weight:500}
-.done small{font-size:14px;font-weight:700}
-#score{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.p{border-radius:18px;padding:10px 14px;color:#fff;display:flex;justify-content:space-between;align-items:center;opacity:.8}
-.p.on{opacity:1;box-shadow:0 0 0 4px var(--ink)}.p b{font-size:36px;line-height:1;font-weight:800}
-#p0{background:var(--p0)}#p1{background:var(--p1)}
-#side{display:grid;gap:14px}
-#msg{min-height:48px;margin:0;font-weight:700;font-size:17px;line-height:1.4}
-#tray{background:var(--ink);border-radius:22px;padding:14px;color:#fff}
-#build{display:flex;justify-content:center;align-items:center;gap:4px;min-height:66px}
-#build .t.k{background:var(--bg);box-shadow:0 5px 0 #c98f00}
-#build .gap{background:#4a3270;box-shadow:inset 0 4px 0 #38235a}
-#build{flex-wrap:wrap;row-gap:10px}.z{background:#3a2558;color:#fff;border-radius:9px;min-height:48px;padding:0 10px;font-size:14px;flex:none}
-.z.on,.gap.on{outline:3px solid var(--bg);outline-offset:1px}
-#worth{text-align:center;min-height:24px;font-size:15px}
-#rack{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,4fr);gap:8px;padding:12px 0 16px}#rack.big{grid-template-columns:minmax(0,1fr)}
-.grp{border-radius:14px;padding:6px 6px 12px;text-align:center;font-size:14px;font-weight:700}.g0{background:#5b3f94}.g1{background:#3a2558}
-.grp div{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 4px;margin-top:4px}.big .grp .t{flex:none}
-.grp div:has(.t){min-height:53px}#rack .t{width:48px;height:48px}#rack:not(.big) .grp div{flex-wrap:nowrap}
-.t.rare{background:#35d6c4;box-shadow:0 5px 0 #1a9c8e;position:relative}.t.rare::after{content:'+3';position:absolute;top:-7px;right:-5px;background:var(--bg);color:var(--ink);font-size:13px;line-height:1;padding:3px 4px;border-radius:7px}
-.done .t.hot{box-shadow:inset 0 -5px 0 #35d6c4}
-.t.v{background:#d8c4ff;box-shadow:0 5px 0 #a98ae0}
-#rack.swap .t{background:#ffb3a8;box-shadow:0 5px 0 #d97c70}#rack .used{visibility:hidden}#rack.swap .t.v{background:#ffb3a8}
-#once{margin:14px 0 6px;font-size:14px;font-weight:700;text-align:center}#powers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}#powers button{display:grid;padding:7px 4px;line-height:1.25;min-height:54px}#powers small{font-size:14px;font-weight:500;white-space:nowrap}#powers .on{background:#35d6c4;color:var(--ink)}
-.acts{display:flex;flex-wrap:wrap;gap:8px}.acts button{min-height:46px;border-radius:12px;padding:0 14px;background:#4a3270;font-weight:700;flex:1 0 auto}
-#play{background:var(--bg)!important;color:var(--ink);flex-grow:3!important}
-#set{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin-top:18px}
-#set label{font-size:14px;display:grid;gap:3px;flex:1 1 150px}
-select{height:46px;border-radius:12px;background:var(--tile);padding:0 10px;font-size:16px;width:100%}
-.new{min-height:46px;border-radius:12px;background:var(--ink);color:#fff;font-weight:700;padding:0 18px}
-details{margin-top:18px;border-top:3px solid var(--deep);padding-top:8px}summary{font-weight:700;cursor:pointer;min-height:44px;padding-top:10px}
-li{max-width:66ch;margin-bottom:6px}
-ul{padding-left:22px}table{border-collapse:collapse;margin:10px 0;width:100%;max-width:440px}th,td{text-align:left;padding:7px 10px 7px 0;border-bottom:2px solid var(--deep);white-space:nowrap}
-.ex b,.ex i{display:inline-grid;place-items:center;width:28px;height:30px;margin-right:2px;border-radius:6px;font-style:normal;font-weight:800;background:var(--tile)}.ex b{background:var(--ink);color:#fff}
-#cover{text-align:center;padding:28px 0}#cover button{background:var(--bg);color:var(--ink);min-height:50px;border-radius:12px;font-weight:700;padding:0 22px}
-[hidden]{display:none!important}
-@media(max-width:480px){#board{padding:8px;gap:6px}.t{width:41px}.done .t{width:20px;height:28px;font-size:15px}.z{padding:0 7px}#build .t{width:36px;font-size:22px}}
-@media(prefers-reduced-motion:no-preference){.shake{animation:s .3s}@keyframes s{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}.t{transition:transform .1s}button.t:active{transform:translateY(4px)}}
-</style><link rel="stylesheet" href="learn.css"></head><body><main>
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="learn.css"></head><body><main>
 <header><h1>Gap word game</h1><button id="learn-open">Learn to play</button><span id="bag"></span></header>
 <div id="game"><section id="board" aria-label="Rows"></section>
 <section id="side"><div id="score"></div><p id="msg" role="status">Loading the word list…</p>
 <div id="tray"><div id="cover" hidden><p id="who"></p><button id="ready">Show my letters</button></div>
 <div id="hand"><div id="build"></div><div id="worth"></div><div id="rack"></div>
-<div class="acts"><button id="play">Play word</button><button id="clear">Clear</button><button id="swap">Swap a letter</button></div><p id="once">Once per game, on an open row</p><div id="powers" class="acts"></div></div></div></section></div>
+<div class="acts"><button id="play">Play word</button><button id="clear">Clear</button><button id="swap">Swap letters</button></div><p id="once">Once per game, on an open row</p><div id="powers" class="acts"></div></div></div>
+<div id="guide" role="group" aria-label="Points guide"></div></section></div>
 <div id="set">
 <label>Opponent<select id="opp"><option value="cpu">Computer</option><option value="pal">Friend, same device</option></select></label>
 <label>Letters<select id="mode"><option value="refill">Refill to 7</option><option value="fixed">Use up 15</option></select></label>
@@ -91,10 +33,10 @@ ul{padding-left:22px}table{border-collapse:collapse;margin:10px 0;width:100%;max
 </tbody></table>
 Dark tiles are the row's letters. Light tiles come from your hand.</li>
 <li>Special moves don't use your turn, but you can use only one at a time. They can't be combined on a row, so tapping a second move replaces the first. A move only counts if you play a word on that row. Otherwise the row goes back and you keep the move.</li>
-<li>Can't make a word? Swap one letter for another of the same kind. That uses your turn.</li>
+<li>Can't make a word? Swap up to 3 letters. Each is replaced by a random one of the same kind. That uses your turn.</li>
 <li>When the last open row is claimed, the other player chooses: attempt a steal, or pass and finish the game. A wrong guess costs nothing, so they can keep trying until they steal a row or pass. The game also ends if both players go two turns in a row without a word.</li>
 <li>On a keyboard: type letters, left and right arrows choose the end to build on, Enter plays.</li></ul></details>
-</main><script>
+</main><dialog id="sure" aria-labelledby="sure-t"><h2 id="sure-t">Start a new game?</h2><p>The game you're playing now will be lost.</p><div class="acts"><button id="sure-no" autofocus>Keep playing</button><button id="sure-yes">New game</button></div></dialog><script>
 {
 const $=i=>document.getElementById(i),BAG='aaaaaaaaabbccddddeeeeeeeeeeeeffggghhiiiiiiiiijkllllmmnnnnnnooooooooppqrrrrrrssssttttttuuuuvvwwxyyz';
 // Letter pairs graded by how often a simulated player with a random hand of 3 vowels and 4 consonants can fill them: easy, medium, hard.
@@ -106,11 +48,11 @@ const GRADES=[
 const MIX={6:[2,3,1],10:[4,4,2],12:[5,5,2]};
 let words=new Set,idx=[{},{},{}],S=null,timer=0;
 // UI-only state for the word being built. Each entry is an index into the rack.
-let ui;const fresh=()=>ui={row:null,pre:[],mid:[],post:[],zone:'gap',swap:false};fresh();
+let ui;const fresh=()=>ui={row:null,pre:[],mid:[],post:[],zone:'gap',swap:null};fresh();
 const shuf=a=>{for(let i=a.length;i>1;){const j=Math.random()*i--|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 const cpu=()=>S.opp==='cpu',name=p=>cpu()?['You','Computer'][p]:['Player 1','Player 2'][p];
 const isV=l=>'aeiou'.includes(l),QUOTA={refill:[3,4],fixed:[6,9]};
-const LINE=5,STEAL=2,points=n=>n+(n>4?(n-4)*(n-3)/2:0);
+const LINE=5,STEAL=2,SWAPS=3,points=n=>n+(n>4?(n-4)*(n-3)/2:0);
 // Rare letters earn BONUS each when they came from a hand, not from the row's own two letters (at positions at and at+gap+1).
 const RARE='jqxz',BONUS=3,isRare=l=>RARE.includes(l),rareIn=(w,at,gap)=>[...w].filter((l,k)=>isRare(l)&&k!==at&&k!==at+gap+1).length,value=(w,at,gap)=>points(w.length)+BONUS*rareIn(w,at,gap);
 // Letters already on the board for a word whose first row letter sits at index i: the two row letters, or the whole word when stealing.
@@ -129,6 +71,10 @@ function start(){clearTimeout(timer);fresh();const o={opp:$('opp').value,mode:$(
  S={...o,bags,left:[0,1].map(()=>({switch:1,expand:1,collapse:1})),pending:null,rows:deal(n).map(p=>({a:p[0],b:p[1],gap:1})),racks:[hand(),hand()],v:5,turn:0,last:false,idle:0,over:false,cover:false,msg:'Pick a row, then fill the gap with one of your letters.'};draw()}
 // The word as built so far, with the position of the row's first letter.
 const built=()=>{const r=S.racks[S.turn],x=S.rows[ui.row],g=a=>a.map(k=>r[k]).join('');return{w:g(ui.pre)+(x.word||x.a+g(ui.mid)+x.b)+g(ui.post),at:ui.pre.length+(x.word?x.at:0),gap:x.gap}};
+// What the board would look like, in points, if this word were claimed: the word itself, any new lines, and what the other player loses.
+const outcome=(ri,w,at,p)=>{const x=S.rows[ri],pts=value(w,at,x.gap),a=tally(S.rows),b=tally(S.rows.map((y,i)=>i===ri?{...y,word:w,at,by:p,pts}:y));return{pts,line:b.line[p]-a.line[p],loss:a.total[1-p]-b.total[1-p]}};
+// Before the word is finished, only the line bonus is known: it depends on the row, not the word.
+const lineGain=(ri,p)=>outcome(ri,'abc',0,p).line;
 const full=()=>ui.mid.every(k=>k!==null);
 const ready=()=>{const x=S.rows[ui.row],ends=ui.pre.length+ui.post.length;return !!x&&(x.word?ends>=STEAL:full()&&(x.gap>0||ends>0))};
 function draw(){
@@ -140,11 +86,15 @@ function draw(){
  const x=s.rows[ui.row],used=[...ui.pre,...ui.mid,...ui.post];
  const put=k=>`<button class="t ${isV(r[k])?'v':''} ${isRare(r[k])?'rare':''}" data-back="${k}" aria-label="Take back ${r[k]}">${r[k]}</button>`;
  $('build').innerHTML=x?`<button class="z ${ui.zone==='pre'?'on':''}" data-z="pre">Before</button>${ui.pre.map(put).join('')}${x.word?[...x.word].map(l=>tile(l,'k')).join(''):tile(x.a,'k')+ui.mid.map(k=>k===null?`<button class="t gap ${ui.zone==='gap'?'on':''}" data-z="gap" aria-label="Gap"></button>`:put(k)).join('')+tile(x.b,'k')}${ui.post.map(put).join('')}<button class="z ${ui.zone==='post'?'on':''}" data-z="post">After</button>`:s.over?'':'Your word is built here';
- const q=ready()&&!s.over?built():null;$('worth').textContent=q?`${q.w.length} letters, ${value(q.w,q.at,q.gap)} points${rareIn(q.w,q.at,q.gap)?` with +${BONUS*rareIn(q.w,q.at,q.gap)} bonus`:''}${x.word?', steals the row':''}`:x?.word?`Add at least ${STEAL} letters, before or after, to steal this word`:'';
+ const q=ready()&&!s.over?built():null,o=q&&outcome(ui.row,q.w,q.at,s.turn),rare=q?BONUS*rareIn(q.w,q.at,q.gap):0,soon=x&&!s.over&&!q?lineGain(ui.row,s.turn):0;
+ const parts=q?[[`${q.w.length} letters`,points(q.w.length)],...rare?[['bonus letters',rare]]:[],...o.line?[['three in a line',o.line]]:[]]:[];
+ $('worth').innerHTML=q?`<b>${o.pts+o.line} points</b>${parts.length>1?`<span>${parts.map(([t,n])=>n+' for '+t).join(' + ')}</span>`:`<span>${parts[0][0]}</span>`}${x.word?`<span>Steals the row. ${name(1-s.turn)} ${name(1-s.turn)==='You'?'lose':'loses'} ${o.loss}.</span>`:''}`
+  :[x?.word?`Add at least ${STEAL} letters, before or after, to steal this word.`:'',soon?`This row makes three in a line: +${soon}`:''].filter(Boolean).map(t=>`<span>${t}</span>`).join('');
+ $('guide').innerHTML=`<h2>Points guide</h2><div class="len"><span class="lab">Letters<b>Points</b></span>${[3,4,5,6,7,8].map(n=>`<span class="${q&&(n===8?q.w.length>=8:q.w.length===n)?'on':''}">${n}${n===8?'+':''}<b>${points(n)}${n===8?'+':''}</b></span>`).join('')}</div><p><span class="${rare?'on':''}"><b>+${BONUS}</b> each J, Q, X or Z you play</span><span class="${o?.line||soon?'on':''}"><b>+${LINE}</b> three rows down a column</span></p>`;
  $('rack').className=ui.swap?'swap':'';
- $('rack').innerHTML=['Vowels','Consonants'].map((h,b)=>`<div class="grp g${b}"><span>${h}</span><div>${r.map((l,k)=>isV(l)===!b?`<button class="t ${isV(l)?'v':''} ${isRare(l)?'rare':''} ${used.includes(k)?'used':''}" data-k="${k}" ${mine?'':'disabled'}>${l}</button>`:'').join('')}</div></div>`).join('');$('rack').classList.toggle('big',s.mode==='fixed');
- $('play').disabled=!mine||!ready();$('clear').disabled=!mine||!x;drawPowers(x,mine);
- $('swap').textContent=s.last?'Pass and finish':!s.bags[0].length&&!s.bags[1].length?'Pass':ui.swap?'Cancel swap':'Swap a letter'}
+ $('rack').innerHTML=['Vowels','Consonants'].map((h,b)=>`<div class="grp g${b}"><span>${h}</span><div>${r.map((l,k)=>isV(l)===!b?`<button class="t ${isV(l)?'v':''} ${isRare(l)?'rare':''} ${used.includes(k)?'used':''} ${ui.swap?.includes(k)?'out':''}" ${ui.swap?`aria-pressed="${ui.swap.includes(k)}"`:''} data-k="${k}" ${mine?'':'disabled'}>${l}</button>`:'').join('')}</div></div>`).join('');$('rack').classList.toggle('big',s.mode==='fixed');
+ $('play').disabled=!mine||!ready();$('clear').disabled=!mine||!(x||ui.swap);$('clear').textContent=ui.swap?'Cancel':'Clear';drawPowers(x,mine);
+ $('swap').textContent=s.last?'Pass and finish':!s.bags[0].length&&!s.bags[1].length?'Pass':ui.swap?.length?`Swap ${ui.swap.length} letter${ui.swap.length>1?'s':''}`:'Swap letters';$('swap').disabled=!mine||ui.swap?.length===0;$('swap').classList.toggle('go',!!ui.swap?.length)}
 // Once-per-game moves on an open row. Only one can be pending at a time, so moves never combine, and it is spent only if a word is played there (see next()).
 const POWERS=['switch','expand','collapse'],GAP={expand:2,collapse:0},title=k=>k[0].toUpperCase()+k.slice(1);
 const show=(a,b,gap)=>(a+['',' _ ',' _ _ '][gap]+b).toUpperCase();
@@ -161,7 +111,7 @@ function power(k){const s=S,open=s.rows[ui.row]&&!s.rows[ui.row].word,ri=open?ui
  if(!POWERS.some(p=>q[p]))s.pending=null;
  pick(ri);s.msg=undo?`${title(k)} undone.`:`${title(k)}: the row is now ${show(x.a,x.b,x.gap)}. It only counts if you play a word here.`;draw()}
 function place(k){const l=S.racks[S.turn][k];
- if(ui.swap)return swap(k);
+ if(ui.swap)return choose(k);
  if(ui.row===null){S.msg='Pick a row first.';return draw()}
  if(ui.zone==='gap'&&!full()){ui.mid[ui.mid.indexOf(null)]=k;if(full())ui.zone='post'}else ui[ui.zone==='gap'?'post':ui.zone].push(k);draw()}
 function back(k){if(ui.mid.includes(k)){ui.mid[ui.mid.indexOf(k)]=null;ui.zone='gap'}else for(const z of['pre','post'])ui[z]=ui[z].filter(q=>q!==k);draw()}
@@ -180,17 +130,23 @@ function next(msg){const s=S;fresh();
 function finish(msg){const s=S;s.over=true;s.cover=false;const[a,b]=tally(s.rows).total;s.msg=msg+' Game over: '+(a===b?"it's a tie.":(name(a>b?0:1)+(cpu()&&a>b?' win ':' wins ')+Math.max(a,b)+' to '+Math.min(a,b)+'.'));draw()}
 function bot(){if(cpu()&&S.turn===1&&!S.over)timer=setTimeout(cpuMove,1100)}
 function claim(ri,w,at){const s=S,p=s.turn,x=s.rows[ri],r=s.racks[p];[...w].forEach((l,k)=>{if(!onBoard(x,at,k))r.splice(r.indexOf(l),1)});
- const v=value(w,at,x.gap),old=s.rows[ri].word;Object.assign(s.rows[ri],{word:w,at,by:p,pts:v});s.idle=0;
+ const v=value(w,at,x.gap),old=s.rows[ri].word,ln=outcome(ri,w,at,p).line,pl=ln?`, plus ${ln} for three in a line`:'';Object.assign(s.rows[ri],{word:w,at,by:p,pts:v});s.idle=0;
  if(s.mode==='refill'){QUOTA.refill.forEach((q,b)=>{while(r.filter(l=>isV(l)===!b).length<q&&s.bags[b].length)r.push(s.bags[b].pop())});r.sort((a,b)=>isV(b)-isV(a))}
- next(old?`${name(p)} stole ${old.toUpperCase()} with ${w.toUpperCase()} for ${v}.`:`${name(p)} played ${w.toUpperCase()} for ${v}.`)}
-function swap(k){const s=S,r=s.racks[s.turn],p=s.turn,empty=!s.bags[0].length&&!s.bags[1].length,bag=s.bags[isV(r[k])?0:1];
- if(!bag.length&&!empty){s.msg=`No ${isV(r[k])?'vowels':'consonants'} left to swap for. Pick the other kind.`;return draw()}
- s.idle++;if(empty)return next(`${name(p)} passed.`);
- const o=r[k];r[k]=bag.pop();bag.unshift(o);next(`${name(p)} swapped a ${isV(o)?'vowel':'consonant'}.`)}
+ next(old?`${name(p)} stole ${old.toUpperCase()} with ${w.toUpperCase()} for ${v}${pl}.`:`${name(p)} played ${w.toUpperCase()} for ${v}${pl}.`)}
+// Marks a letter to trade in, or unmarks it. At most SWAPS letters, and never more of a kind than its bag can replace.
+function choose(k){const s=S,r=s.racks[s.turn],v=isV(r[k]),u=ui.swap;
+ if(u.includes(k))ui.swap=u.filter(q=>q!==k);
+ else if(u.length>=SWAPS)s.msg=`You can swap up to ${SWAPS} letters. Tap a chosen one to put it back.`;
+ else if(u.filter(q=>isV(r[q])===v).length>=s.bags[v?0:1].length)s.msg=`There aren't enough ${v?'vowels':'consonants'} left in the bag to swap that one.`;
+ else u.push(k);draw()}
+// Trades the letters at these rack positions, like for like. New letters are drawn before the old ones go to the bottom of the bag. No letters means a pass.
+function swap(ks){const s=S,r=s.racks[s.turn],p=s.turn;s.idle++;if(!ks.length)return next(`${name(p)} passed.`);
+ const old=ks.map(k=>r[k]);ks.forEach(k=>r[k]=s.bags[isV(r[k])?0:1].pop());old.forEach(o=>s.bags[isV(o)?0:1].unshift(o));
+ next(`${name(p)} swapped ${ks.length} letter${ks.length>1?'s':''}.`)}
 // The computer notices some of its words, then takes the one that moves the score gap most.
 function cpuMove(){const all=plays(S.racks[1],1),some=all.filter(()=>Math.random()<.12),gain=o=>{const t=tally(S.rows.map((x,i)=>i===o.ri?{...x,word:o.w,by:1,pts:value(o.w,o.i,S.rows[o.ri].gap)}:x)).total;return t[1]-t[0]};
  let o=null,g=-1e9;for(const q of some.length?some:all.slice(0,1)){const v=gain(q);if(v>g){g=v;o=q}}
- if(o)claim(o.ri,o.w,o.i);else if(S.last)next('Computer passed.');else if(!S.pending&&cpuPower())cpuMove();else{const r=S.racks[1],ok=r.map((l,k)=>k).filter(k=>S.bags[isV(r[k])?0:1].length);swap(ok.length?ok[Math.random()*ok.length|0]:0)}}
+ if(o)claim(o.ri,o.w,o.i);else if(S.last)next('Computer passed.');else if(!S.pending&&cpuPower())cpuMove();else{const r=S.racks[1],room=S.bags.map(b=>b.length);swap(shuf(r.map((l,k)=>k)).filter(k=>room[isV(r[k])?0:1]-->0).slice(0,SWAPS))}}
 // When stuck, the computer uses one of its moves on a row that gives it a word.
 function cpuPower(){for(const k of shuf(POWERS.filter(k=>S.left[1][k])))for(const i of shuf(S.rows.map((x,i)=>i))){const x=S.rows[i];if(x.word)continue;
   S.pending={row:i,[k]:true};if(k==='switch')[x.a,x.b]=[x.b,x.a];else x.gap=GAP[k];
@@ -202,10 +158,12 @@ const pick=i=>{fresh();ui.row=i;const x=S.rows[i];if(!x.word)ui.mid=Array(x.gap)
 $('board').onclick=e=>{const b=e.target.closest('[data-r]');if(b)pick(+b.dataset.r)};
 $('rack').onclick=e=>{const b=e.target.closest('[data-k]');if(b)place(+b.dataset.k)};
 $('build').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.z){if(!S.rows[ui.row].word&&b.dataset.z!=='gap'&&!full())S.msg='You can build either end now, but the gap must be filled too.';ui.zone=b.dataset.z;draw()}else back(+b.dataset.back)};
-$('play').onclick=submit;$('clear').onclick=()=>pick(ui.row);$('new').onclick=start;$('powers').onclick=e=>{const b=e.target.closest('[data-p]');if(b&&!b.disabled)power(b.dataset.p)};
+$('play').onclick=submit;$('clear').onclick=()=>{if(!ui.swap)return pick(ui.row);fresh();S.msg='Pick a row.';draw()};
+// Only a game in progress needs the question. A finished one has nothing to lose.
+$('new').onclick=()=>{if(!S||S.over)start();else $('sure').showModal()};$('sure-no').onclick=()=>$('sure').close();$('sure-yes').onclick=()=>{$('sure').close();start()};$('powers').onclick=e=>{const b=e.target.closest('[data-p]');if(b&&!b.disabled)power(b.dataset.p)};
 $('ready').onclick=()=>{S.cover=false;draw()};
-$('swap').onclick=()=>{if(S.last)return next(`${name(S.turn)} passed.`);if(!S.bags[0].length&&!S.bags[1].length)return swap(0);const on=!ui.swap;fresh();ui.swap=on;S.msg=on?'Tap the letter you want to trade in. This uses your turn.':'Pick a row.';draw()};
-document.onkeydown=e=>{if(!S||S.over||S.cover||(cpu()&&S.turn===1)||e.metaKey||e.ctrlKey||e.altKey||e.target.matches('select'))return;
+$('swap').onclick=()=>{if(S.last)return next(`${name(S.turn)} passed.`);if(!S.bags[0].length&&!S.bags[1].length)return swap([]);if(ui.swap)return ui.swap.length&&swap(ui.swap);fresh();ui.swap=[];S.msg=`Tap up to ${SWAPS} letters to trade in, then tap Swap. This uses your turn.`;draw()};
+document.onkeydown=e=>{if(!S||$('sure').open||S.over||S.cover||(cpu()&&S.turn===1)||e.metaKey||e.ctrlKey||e.altKey||e.target.matches('select'))return;
  if(e.key==='Enter'&&ready()&&!ui.swap){e.preventDefault();return submit()}
  if(ui.row===null)return;
  if(e.key==='ArrowLeft'){ui.zone='pre';draw()}else if(e.key==='ArrowRight'){ui.zone=full()?'post':'gap';draw()}

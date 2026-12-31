@@ -19,7 +19,7 @@ const CARDS=[
  {w:[word('r:R:r g::gap l:L:r')],k:'a:A:v e:E:v o:O:v | m:L t:T n:N s:S',n:'Vowels are purple, consonants are cream'},
  {w:[word('r:R:r o:O:v l:L:r m:L')],k:'a:A:v e:E:v - | - t:T n:N s:S',n:'Use a vowel and a consonant'},
  {w:[word('r:R:r o:O:red l:L:r m:L:red')],k:'a:A:v e:E:v i:I:v | d:D t:T n:N s:S',n:'You get a new one of each'},
- {w:[],k:'a:A:v e:E:v i:I:v | d:D t:T h:H s:S',n:'Stuck? Swap one letter instead. That uses your turn'}]},
+ {w:[],k:'a:A:v e:E:v oo:O:v | d:D t:T hh:H rr:R',n:'Stuck? Swap up to 3 letters. That uses your turn'}]},
 {t:'Longer words score more',p:'Every letter is worth 1 point, and words of 5 or more letters earn a growing bonus.',f:[
  {w:[word('r:R:r u:U:red l:L:r e:E:red','','4')],n:'4 letters: 4 points'},
  {w:[word('d:D:red r:R:r i:I:red l:L:r m:L:red','','6')],n:'5 letters: 5 points + 1 bonus'},

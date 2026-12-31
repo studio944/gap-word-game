@@ -56,6 +56,8 @@ select{height:46px;border-radius:12px;background:var(--tile);padding:0 10px;font
 .new{min-height:46px;border-radius:12px;background:var(--ink);color:#fff;font-weight:700;padding:0 18px}
 details{margin-top:18px;border-top:3px solid var(--deep);padding-top:8px}summary{font-weight:700;cursor:pointer;min-height:44px;padding-top:10px}
 li{max-width:66ch;margin-bottom:6px}
+ul{padding-left:22px}table{border-collapse:collapse;margin:10px 0;width:100%;max-width:440px}th,td{text-align:left;padding:7px 10px 7px 0;border-bottom:2px solid var(--deep);white-space:nowrap}
+.ex b,.ex i{display:inline-grid;place-items:center;width:28px;height:30px;margin-right:2px;border-radius:6px;font-style:normal;font-weight:800;background:var(--tile)}.ex b{background:var(--ink);color:#fff}
 #cover{text-align:center;padding:28px 0}#cover button{background:var(--bg);color:var(--ink);min-height:50px;border-radius:12px;font-weight:700;padding:0 22px}
 [hidden]{display:none!important}
 @media(max-width:480px){#board{padding:8px;gap:6px}.t{width:41px}.done .t{width:20px;height:28px;font-size:15px}.z{padding:0 7px}#build .t{width:36px;font-size:22px}}
@@ -80,7 +82,14 @@ li{max-width:66ch;margin-bottom:6px}
 <li>Steal a row the other player holds by adding at least 2 of your letters to their word, at the front, the back or both. The whole word must stay as it is, so MOUTH can become MOUTHING, but HOSE can't become HOSES. The row and the full new word's points become yours.</li>
 <li>Hold three rows in a line down a column for 5 extra points. Four in a line is worth 10, five is worth 15. Losing a row to a steal breaks the line.</li>
 <li>Your hand is always 3 vowels and 4 consonants. Each letter you use is replaced by a random one of the same kind. Y counts as a consonant.</li>
-<li>You have three special moves, each usable once per game on an open row. Switch reverses the letters, so R _ L becomes L _ R. Expand makes two spaces to fill, R _ _ L. Collapse removes the space, so your word must contain RL together.</li>
+<li>You have three special moves, each usable once per game on an open row. Switch reverses the letters, so R _ L becomes L _ R. Expand makes two spaces to fill, R _ _ L. Collapse removes the space, so your word must contain RL together.
+<table><thead><tr><th>Move</th><th>Row</th><th>Example</th></tr></thead><tbody>
+<tr><th scope="row">No move</th><td>R _ L</td><td class="ex" aria-label="RULE"><b>R</b><i>U</i><b>L</b><i>E</i></td></tr>
+<tr><th scope="row">Switch</th><td>L _ R</td><td class="ex" aria-label="LURE"><b>L</b><i>U</i><b>R</b><i>E</i></td></tr>
+<tr><th scope="row">Expand</th><td>R _ _ L</td><td class="ex" aria-label="REAL"><b>R</b><i>E</i><i>A</i><b>L</b></td></tr>
+<tr><th scope="row">Collapse</th><td>RL</td><td class="ex" aria-label="GIRL"><i>G</i><i>I</i><b>R</b><b>L</b></td></tr>
+</tbody></table>
+Dark tiles are the row's letters. Light tiles come from your hand.</li>
 <li>Special moves don't use your turn, but you can use only one at a time. They can't be combined on a row, so tapping a second move replaces the first. A move only counts if you play a word on that row. Otherwise the row goes back and you keep the move.</li>
 <li>Can't make a word? Swap one letter for another of the same kind. That uses your turn.</li>
 <li>When the last open row is claimed, the other player chooses: attempt a steal, or pass and finish the game. A wrong guess costs nothing, so they can keep trying until they steal a row or pass. The game also ends if both players go two turns in a row without a word.</li>

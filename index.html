@@ -81,7 +81,7 @@ li{max-width:66ch;margin-bottom:6px}
 <li>Hold three rows in a line down a column for 5 extra points. Four in a line is worth 10, five is worth 15. Losing a row to a steal breaks the line.</li>
 <li>Your hand is always 3 vowels and 4 consonants. Each letter you use is replaced by a random one of the same kind. Y counts as a consonant.</li>
 <li>You have three special moves, each usable once per game on an open row. Switch reverses the letters, so R _ L becomes L _ R. Expand makes two spaces to fill, R _ _ L. Collapse removes the space, so your word must contain RL together.</li>
-<li>Special moves don't use your turn, and you can use Switch together with Expand or Collapse. A move only counts if you play a word on that row. Otherwise the row goes back and you keep the move.</li>
+<li>Special moves don't use your turn, but you can use only one at a time. They can't be combined on a row, so tapping a second move replaces the first. A move only counts if you play a word on that row. Otherwise the row goes back and you keep the move.</li>
 <li>Can't make a word? Swap one letter for another of the same kind. That uses your turn.</li>
 <li>When the last open row is claimed, the other player chooses: attempt a steal, or pass and finish the game. A wrong guess costs nothing, so they can keep trying until they steal a row or pass. The game also ends if both players go two turns in a row without a word.</li>
 <li>On a keyboard: type letters, left and right arrows choose the end to build on, Enter plays.</li></ul></details>
@@ -136,18 +136,18 @@ function draw(){
  $('rack').innerHTML=['Vowels','Consonants'].map((h,b)=>`<div class="grp g${b}"><span>${h}</span><div>${r.map((l,k)=>isV(l)===!b?`<button class="t ${isV(l)?'v':''} ${isRare(l)?'rare':''} ${used.includes(k)?'used':''}" data-k="${k}" ${mine?'':'disabled'}>${l}</button>`:'').join('')}</div></div>`).join('');$('rack').classList.toggle('big',s.mode==='fixed');
  $('play').disabled=!mine||!ready();$('clear').disabled=!mine||!x;drawPowers(x,mine);
  $('swap').textContent=s.last?'Pass and finish':!s.bags[0].length&&!s.bags[1].length?'Pass':ui.swap?'Cancel swap':'Swap a letter'}
-// Once-per-game moves on an open row. Pending ones apply to one row and are spent only if a word is played there (see next()).
+// Once-per-game moves on an open row. Only one can be pending at a time, so moves never combine, and it is spent only if a word is played there (see next()).
 const POWERS=['switch','expand','collapse'],GAP={expand:2,collapse:0},title=k=>k[0].toUpperCase()+k.slice(1);
 const show=(a,b,gap)=>(a+['',' _ ',' _ _ '][gap]+b).toUpperCase();
-function drawPowers(x,mine){const s=S,left=s.left[cpu()?0:s.turn],q=s.pending,open=x&&!x.word;
+function drawPowers(x,mine){const s=S,left=s.left[cpu()?0:s.turn],q=s.pending,open=x&&!x.word,[a,b]=!open?[]:q?.switch&&q.row===ui.row?[x.b,x.a]:[x.a,x.b];
  $('powers').innerHTML=POWERS.map(k=>{const on=!!q?.[k]&&(!open||q.row===ui.row),ok=mine&&left[k]&&(on||open);
-  const note=!left[k]?'Used':on?'Tap to undo':open?(k==='switch'?show(x.b,x.a,x.gap):show(x.a,x.b,GAP[k])):'1 left';
+  const note=!left[k]?'Used':on?'Tap to undo':open?(k==='switch'?show(b,a,1):show(a,b,GAP[k])):'1 left';
   return`<button id="p-${k}" data-p="${k}" class="${on?'on':''}" ${ok?'':'disabled'}><b>${title(k)}</b><small>${note}</small></button>`}).join('')}
 function revert(){const q=S.pending;if(!q)return;const x=S.rows[q.row];if(q.switch)[x.a,x.b]=[x.b,x.a];x.gap=1;S.pending=null}
 function power(k){const s=S,open=s.rows[ui.row]&&!s.rows[ui.row].word,ri=open?ui.row:s.pending?.row;if(ri===undefined||!s.left[s.turn][k])return;
- if(s.pending&&s.pending.row!==ri)revert();
+ if(s.pending&&(s.pending.row!==ri||!s.pending[k]))revert();
  const x=s.rows[ri],q=s.pending??={row:ri},undo=!!q[k];
- if(k==='switch')[x.a,x.b]=[x.b,x.a];else{delete q.expand;delete q.collapse;x.gap=undo?1:GAP[k]}
+ if(k==='switch')[x.a,x.b]=[x.b,x.a];else x.gap=undo?1:GAP[k];
  if(undo)delete q[k];else q[k]=true;
  if(!POWERS.some(p=>q[p]))s.pending=null;
  pick(ri);s.msg=undo?`${title(k)} undone.`:`${title(k)}: the row is now ${show(x.a,x.b,x.gap)}. It only counts if you play a word here.`;draw()}

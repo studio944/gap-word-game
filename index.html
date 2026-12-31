@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><title>Gap word game</title>
-<meta name="claude:search" content="A playable two-player word game mockup. Ten rows each show two letters with a gap between them; players fill the gap from their own rack and extend either end to make a word. Bright yellow tabletop with chunky letter tiles, a coral and a blue player, and a computer or same-device opponent. Rows can be stolen by adding two or more letters to the word there, and lines of rows earn a bonus. Each hand is split into vowels and consonants, and each player can switch, expand and collapse one row per game. Similar to Scrabble or other tile word games.">
+<meta name="claude:search" content="A playable two-player word game mockup. Ten rows each show two letters with a gap between them; players fill the gap from their own rack and extend either end to make a word. Bright yellow tabletop with chunky letter tiles, a coral and a blue player, and a computer or same-device opponent. Rows can be stolen by adding two or more letters to the word there, and lines of rows earn a bonus. Each hand is split into vowels and consonants, and each player can switch, expand and collapse one row per game. Animated cards teach new players the rules. Similar to Scrabble or other tile word games.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap">
 <style>
@@ -62,8 +62,8 @@ ul{padding-left:22px}table{border-collapse:collapse;margin:10px 0;width:100%;max
 [hidden]{display:none!important}
 @media(max-width:480px){#board{padding:8px;gap:6px}.t{width:41px}.done .t{width:20px;height:28px;font-size:15px}.z{padding:0 7px}#build .t{width:36px;font-size:22px}}
 @media(prefers-reduced-motion:no-preference){.shake{animation:s .3s}@keyframes s{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}.t{transition:transform .1s}button.t:active{transform:translateY(4px)}}
-</style></head><body><main>
-<header><h1>Gap word game</h1><span id="bag"></span></header>
+</style><link rel="stylesheet" href="learn.css"></head><body><main>
+<header><h1>Gap word game</h1><button id="learn-open">Learn to play</button><span id="bag"></span></header>
 <div id="game"><section id="board" aria-label="Rows"></section>
 <section id="side"><div id="score"></div><p id="msg" role="status">Loading the word list…</p>
 <div id="tray"><div id="cover" hidden><p id="who"></p><button id="ready">Show my letters</button></div>
@@ -74,7 +74,7 @@ ul{padding-left:22px}table{border-collapse:collapse;margin:10px 0;width:100%;max
 <label>Letters<select id="mode"><option value="refill">Refill to 7</option><option value="fixed">Use up 15</option></select></label>
 <label>Rows<select id="n"><option>6</option><option selected>10</option><option>12</option></select></label>
 <button class="new" id="new">New game</button></div>
-<details><summary>How to play</summary><ul>
+<details><summary>Full rules</summary><ul>
 <li>Pick a row. Fill its gap with one of your letters, then add more before or after it if you can. The row's two letters stay one space apart.</li>
 <li>Every board mixes easy, medium and hard rows, with at most one U and no other letter more than twice.</li>
 <li>Words need at least 3 letters. You score 1 point per letter, plus a long-word bonus: 1 extra for 5 letters, 3 for 6, 6 for 7, and more beyond that.</li>
@@ -219,4 +219,4 @@ async function boot(d){try{const res=await fetch('words.csv');if(!res.ok)throw 0
  hot?.snapshot(()=>({S}))}catch(e){$('msg').textContent='The word list did not load. Refresh the page to try again.'}}
 hot?.ready?hot.ready(boot):boot(hot?.data);
 }
-</script></body></html>
+</script><script src="learn.js"></script></body></html>

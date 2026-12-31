@@ -30,7 +30,7 @@ const CARDS=[
  {w:[word('m:M:r o:O:red u:U:r t:T:red h:H:red i:I:v n:N g:G','long')],k:'- | - -',n:'Blue adds I, N and G'},
  {w:[word('m:M:r o:O:blue u:U:r t:T:blue h:H:blue i:I:blue n:N:blue g:G:blue','long')],n:'MOUTHING! Blue takes the row and scores 18'},
  {w:[word('a:H:r b:O:red c:S:r d:E:red x:S:no','long')],n:"Just adding S isn't enough. You need 2 letters"}]},
-{t:'Make a line',p:'Three rows in a line down a column earn 5 extra points. Four earn 12 and five earn 20. A steal can break your line.',f:[
+{t:'Make a line',p:'Three rows in a line down a column earn 5 extra points. Four earn 10 and five earn 15. A steal can break your line.',f:[
  {w:[word('a:N:r b:I:red c:G:r d:H:red e:T:red','small'),word('f:B:r g1::gap h:L:r','small'),word('i:T:r g2::gap j:R:r','small')],n:'One row down'},
  {w:[word('a:N:r b:I:red c:G:r d:H:red e:T:red','small'),word('f:B:r k:U:red h:L:r l:G:red m:E:red','small'),word('i:T:r g2::gap j:R:r','small')],n:'Two rows'},
  {line:1,w:[word('a:N:r b:I:red c:G:r d:H:red e:T:red','small'),word('f:B:r k:U:red h:L:r l:G:red m:E:red','small'),word('i:T:r n:O:red j:R:r o:N:red','small')],n:'Three in a line: 5 extra points!'}]},

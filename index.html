@@ -3,10 +3,10 @@
 <meta name="claude:search" content="A playable two-player word game mockup. Ten rows each show two letters with a gap between them; players fill the gap from their own rack and extend either end to make a word. Bright yellow tabletop with chunky letter tiles, a coral and a blue player, and a computer or same-device opponent. Rows can be stolen by adding two or more letters to the word there, and lines of rows earn a bonus. Each hand is split into vowels and consonants, and each player can switch, expand and collapse one row per game. Games can be timed, set to easy, medium or hard, and played as a best of 3, 5 or 7 match with a grand total. Animated cards teach new players the rules. Similar to Scrabble or other tile word games.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap">
-<link rel="stylesheet" href="style.css?v=2"><link rel="stylesheet" href="learn.css"></head><body><main>
+<link rel="stylesheet" href="style.css?v=3"><link rel="stylesheet" href="learn.css"></head><body><main>
 <header><h1>Gap word game</h1><button id="new">New game</button><button id="learn-open">Learn to play</button><span id="bag"></span></header>
 <div id="game"><section id="board" aria-label="Rows"></section>
-<section id="side"><div id="score"></div><p id="match" hidden></p><div id="say"><p id="msg" role="status">Loading the word list…</p><span id="clock" role="timer" hidden></span></div>
+<section id="side"><div id="score"></div><div id="match" hidden></div><div id="say"><p id="msg" role="status">Loading the word list…</p><span id="clock" role="timer" hidden></span></div>
 <div id="tray"><div id="cover" hidden><p id="who"></p><button id="ready">Show my letters</button></div>
 <div id="done" hidden></div><div id="hand"><div id="build"></div><div id="worth"></div><div id="rack"></div>
 <div class="acts"><button id="play">Play word</button><button id="clear">Clear</button><button id="swap">Swap letters</button></div><p id="once">Once per game, on an open row</p><div id="powers" class="acts"></div></div></div>
@@ -14,12 +14,12 @@
 <details><summary>Full rules</summary><ul>
 <li>Pick a row. Fill its gap with one of your letters, then add more before or after it if you can. The row's two letters stay one space apart.</li>
 <li>Easy, Medium and Hard change how many tough rows are on the board, and how good the computer is at finding words. A board never has more than one U, or any other letter more than twice.</li>
-<li>Best of 3, 5 or 7: you play every game, and points add up to a grand total. The highest grand total wins the match. If that's tied, whoever won more games takes it. Players take turns going first.</li>
+<li>Best of 3, 5 or 7: you play every game, and points add up to a grand total. The scoreboard under the players' scores shows every game so far. The highest grand total wins the match. If that's tied, whoever won more games takes it. Players take turns going first.</li>
 <li>With a timer, you have 1, 2 or 3 minutes per turn. If time runs out, your turn ends without a word and you keep your letters.</li>
 <li>Words need at least 3 letters. You score 1 point per letter, plus a long-word bonus: 1 extra for 5 letters, 3 for 6, 6 for 7, and more beyond that.</li>
 <li>J, Q, X and Z are bonus letters, shown in teal. Each one you play from your hand adds 3 points. The row's own two letters don't earn the bonus.</li>
 <li>Steal a row the other player holds by adding at least 2 of your letters to their word, at the front, the back or both. The whole word must stay as it is, so MOUTH can become MOUTHING, but HOSE can't become HOSES. The row and the full new word's points become yours.</li>
-<li>Hold three rows in a line down a column for 5 extra points. Four in a line is worth 12, five is worth 20, and six (on a 12-row board) is worth 30. Losing a row to a steal breaks the line.</li>
+<li>Hold three rows in a line down a column for 5 extra points. Four in a line is worth 10, five is worth 15, and six (on a 12-row board) is worth 20. Losing a row to a steal breaks the line.</li>
 <li>Your hand is always 3 vowels and 4 consonants. Each letter you use is replaced by a random one of the same kind. Y counts as a consonant.</li>
 <li>You have three special moves, each usable once per game on an open row. Switch reverses the letters, so R _ L becomes L _ R. Expand makes two spaces to fill, R _ _ L. Collapse removes the space, so your word must contain RL together.
 <table><thead><tr><th>Move</th><th>Row</th><th>Example</th></tr></thead><tbody>
@@ -61,7 +61,7 @@ let ui;const fresh=()=>ui={row:null,pre:[],mid:[],post:[],zone:'gap',swap:null};
 const shuf=a=>{for(let i=a.length;i>1;){const j=Math.random()*i--|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 const cpu=()=>S.opp==='cpu',name=p=>cpu()?['You','Computer'][p]:S.names[p],esc=t=>t.replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`),nameH=p=>esc(name(p));
 const isV=l=>'aeiou'.includes(l),QUOTA={refill:[3,4],fixed:[6,9]};
-const LINES=[0,0,0,5,12,20,30],COUNT=['','','','three','four','five','six'],STEAL=2,SWAPS=3,points=n=>n+(n>4?(n-4)*(n-3)/2:0);
+const LINES=[0,0,0,5,10,15,20],COUNT=['','','','three','four','five','six'],STEAL=2,SWAPS=3,points=n=>n+(n>4?(n-4)*(n-3)/2:0);
 // Rare letters earn BONUS each when they came from a hand, not from the row's own two letters (at positions at and at+gap+1).
 const RARE='jqxz',BONUS=3,isRare=l=>RARE.includes(l),rareIn=(w,at,gap)=>[...w].filter((l,k)=>isRare(l)&&k!==at&&k!==at+gap+1).length,value=(w,at,gap)=>points(w.length)+BONUS*rareIn(w,at,gap);
 // Letters already on the board for a word whose first row letter sits at index i: the two row letters, or the whole word when stealing.
@@ -104,7 +104,7 @@ function draw(){
  $('bag').textContent=`In the bag: ${s.bags[0].length} vowels, ${s.bags[1].length} consonants`;
  $('score').innerHTML=[0,1].map(p=>`<div class="p ${!s.over&&s.turn===p?'on':''}" id="p${p}"><span><i>${nameH(p)}</i><small>Words ${T.words[p]}, lines ${T.line[p]}</small></span><b>${T.total[p]}</b></div>`).join('');
  $('board').innerHTML=s.rows.map((x,i)=>x.word?`<button class="row done o${x.by} ${T.run[i]?'line'+x.by:''} ${ui.row===i?'on':''}" data-r="${i}" ${mine&&x.by!==s.turn?'':'disabled'} aria-label="${x.word}, held by ${nameH(x.by)}, ${x.pts} points"><span class="word">${[...x.word].map((l,k)=>tile(l,k===x.at||k===x.at+x.gap+1?'k':isRare(l)?'hot':'')).join('')}</span><small>${x.pts} points</small></button>`:`<button class="row ${ui.row===i?'on':''}" data-r="${i}" ${mine?'':'disabled'} aria-label="Row ${x.a}, gap, ${x.b}">${tile(x.a)}${tile('','gap').repeat(x.gap)}${tile(x.b)}</button>`).join('');
- const m=s.match,k=m.played.length,G=grand();$('match').hidden=m.games===1;$('match').innerHTML=`Game ${s.over?k:k+1} of ${m.games}<span>Grand total: ${nameH(0)} ${G[0]}, ${nameH(1)} ${G[1]}</span>`;
+ const m=s.match,k=m.played.length,G=grand();$('match').hidden=m.games===1||s.over;$('match').innerHTML=`<table><caption>Game ${k+1} of ${m.games}</caption><thead><tr><th scope="col">Game</th>${Array.from({length:m.games},(_,i)=>`<th scope="col" class="${i===k?'now':''}">${i+1}</th>`).join('')}<th scope="col">Total</th></tr></thead><tbody>${[0,1].map(p=>`<tr class="m${p}"><th scope="row">${nameH(p)}</th>${Array.from({length:m.games},(_,i)=>{const g=m.played[i];return`<td class="${i===k?'now':g&&g[p]>g[1-p]?'won':''}">${g?g[p]:i===k?T.total[p]:''}</td>`}).join('')}<td class="tot">${G[p]+T.total[p]}</td></tr>`).join('')}</tbody></table>`;
  $('done').hidden=!s.over;if(s.over)drawDone();showClock();
  $('msg').textContent=s.msg;$('cover').hidden=!s.cover;$('hand').hidden=s.cover||s.over;$('who').textContent='Pass the device to '+name(s.turn)+'.';
  const x=s.rows[ui.row],used=[...ui.pre,...ui.mid,...ui.post];
@@ -220,4 +220,4 @@ async function boot(d){try{const res=await fetch('words.csv');if(!res.ok)throw 0
 setup();
 hot?.ready?hot.ready(boot):boot(hot?.data);
 }
-</script><script src="learn.js?v=2"></script></body></html>
+</script><script src="learn.js?v=3"></script></body></html>

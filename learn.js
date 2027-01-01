@@ -16,7 +16,7 @@ const CARDS=[
  {w:[word('d:D r:R:r i:I:v l:L:r m:L')],n:'In the middle: DRILL'},
  {w:[word('n:M o:O:v r:R:r a:A:v l:L:r')],n:'At the end: MORAL'}]},
 {t:'Your seven letters',p:'You always hold 3 vowels and 4 consonants. Letters you use are replaced with the same kind.',f:[
- {w:[word('r:R:r g::gap l:L:r')],k:'a:A:v e:E:v o:O:v | m:L t:T n:N s:S',n:'Vowels are purple, consonants are cream'},
+ {w:[word('r:R:r g::gap l:L:r')],k:'a:A:v e:E:v o:O:v | m:L t:T n:N s:S',n:'Vowels are yellow, consonants are blue'},
  {w:[word('r:R:r o:O:v l:L:r m:L')],k:'a:A:v e:E:v - | - t:T n:N s:S',n:'Use a vowel and a consonant'},
  {w:[word('r:R:r o:O:red l:L:r m:L:red')],k:'a:A:v e:E:v i:I:v | d:D t:T n:N s:S',n:'You get a new one of each'},
  {w:[],k:'a:A:v e:E:v oo:O:v | d:D t:T hh:H rr:R',n:'Stuck? Swap up to 3 letters. That uses your turn'}]},
@@ -27,8 +27,8 @@ const CARDS=[
  {w:[word('j:J:rare u:U:r t:T:red e:E:r','','7')],n:'J, Q, X and Z from your hand add 3 each'}]},
 {t:'Steal a row',p:"Add 2 or more letters to the other player's word to take the row and its points. Their word has to stay whole.",f:[
  {w:[word('m:M:r o:O:red u:U:r t:T:red h:H:red','long')],k:'i:I:v | n:N g:G',n:'Red holds MOUTH for 6 points'},
- {w:[word('m:M:r o:O:red u:U:r t:T:red h:H:red i:I:v n:N g:G','long')],k:'- | - -',n:'Blue adds I, N and G'},
- {w:[word('m:M:r o:O:blue u:U:r t:T:blue h:H:blue i:I:blue n:N:blue g:G:blue','long')],n:'MOUTHING! Blue takes the row and scores 18'},
+ {w:[word('m:M:r o:O:red u:U:r t:T:red h:H:red i:I:v n:N g:G','long')],k:'- | - -',n:'Teal adds I, N and G'},
+ {w:[word('m:M:r o:O:blue u:U:r t:T:blue h:H:blue i:I:blue n:N:blue g:G:blue','long')],n:'MOUTHING! Teal takes the row and scores 18'},
  {w:[word('a:H:r b:O:red c:S:r d:E:red x:S:no','long')],n:"Just adding S isn't enough. You need 2 letters"}]},
 {t:'Make a line',p:'Three rows in a line down a column earn 5 extra points. Four earn 10 and five earn 15. A steal can break your line.',f:[
  {w:[word('a:N:r b:I:red c:G:r d:H:red e:T:red','small'),word('f:B:r g1::gap h:L:r','small'),word('i:T:r g2::gap j:R:r','small')],n:'One row down'},
@@ -45,7 +45,7 @@ const CARDS=[
 {t:'Finish and win',p:'When the last open row is claimed, the other player gets a final choice. Then the highest score wins.',f:[
  {w:[word('a:M:r b:E:blue c:E:r d:K:blue','small'),word('i:T:r g2::gap j:R:r','small')],n:'One row left'},
  {w:[word('a:M:r b:E:blue c:E:r d:K:blue','small'),word('i:T:r n:O:red j:R:r o:N:red','small')],n:'Red claims the last row with TORN'},
- {w:[word('a:M:r b:E:blue c:E:r d:K:blue','small'),word('i:T:r n:O:red j:R:r o:N:red','small')],n:'Blue can attempt a steal, or pass and finish'},
+ {w:[word('a:M:r b:E:blue c:E:r d:K:blue','small'),word('i:T:r n:O:red j:R:r o:N:red','small')],n:'Teal can attempt a steal, or pass and finish'},
  {score:[37,29],w:[],n:'Red wins!'}]}];
 
 const dlg=document.createElement('dialog');dlg.id='learn';dlg.setAttribute('aria-label','Learn to play');
@@ -57,7 +57,7 @@ let at=0,frame=0,timer=0,paused=false;
 
 function render(ci,fi,move){const el=stages[ci],f=CARDS[ci].f[fi],old={};
  if(move)el.querySelectorAll('[data-id]').forEach(e=>old[e.dataset.id]=e.getBoundingClientRect());
- el.innerHTML=`<div class="words">${f.score?`<div class="final"><span class="t red" style="width:auto;height:auto"><small>Red</small>${f.score[0]}</span><span class="t blue" style="width:auto;height:auto"><small>Blue</small>${f.score[1]}</span></div>`:(f.line?'<section class="words line3">':'')+f.w.map(w=>`<div class="${w.c}">${w.s.map(tile).join('')}${w.pts?`<span class="pts">${w.pts}</span>`:''}</div>`).join('')+(f.line?'</section>':'')}</div><div class="rack">${f.k?f.k.split(' ').map(tile).join(''):''}</div><div class="note">${f.n}</div>`;
+ el.innerHTML=`<div class="words">${f.score?`<div class="final"><span class="t red" style="width:auto;height:auto"><small>Red</small>${f.score[0]}</span><span class="t blue" style="width:auto;height:auto"><small>Teal</small>${f.score[1]}</span></div>`:(f.line?'<section class="words line3">':'')+f.w.map(w=>`<div class="${w.c}">${w.s.map(tile).join('')}${w.pts?`<span class="pts">${w.pts}</span>`:''}</div>`).join('')+(f.line?'</section>':'')}</div><div class="rack">${f.k?f.k.split(' ').map(tile).join(''):''}</div><div class="note">${f.n}</div>`;
  if(!move||calm)return;
  el.querySelectorAll('[data-id]').forEach(e=>{const o=old[e.dataset.id],n=e.getBoundingClientRect();
   if(!o)e.animate([{transform:'scale(.3)',opacity:0},{transform:'scale(1)',opacity:1}],{duration:350,easing:'cubic-bezier(.3,1.5,.6,1)'});

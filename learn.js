@@ -48,7 +48,7 @@ const CARDS=[
  {w:[word('a:M:r b:E:blue c:E:r d:K:blue','small'),word('i:T:r n:O:red j:R:r o:N:red','small')],n:'Teal can attempt a steal, or pass and finish'},
  {score:[37,29],w:[],n:'Red wins!'}]}];
 
-const dlg=document.createElement('dialog');dlg.id='learn';dlg.setAttribute('aria-label','Learn to play');
+const dlg=document.createElement('dialog');dlg.id='learn';dlg.tabIndex=-1;dlg.style.outline='none';dlg.setAttribute('aria-label','Learn to play');
 dlg.innerHTML=`<div id="learn-top"><button id="learn-x" aria-label="Close">×</button></div><div id="learn-track">${CARDS.map((c,i)=>`<section class="card" aria-label="Card ${i+1} of ${CARDS.length}"><h2>${c.t}</h2><p>${c.p}</p><div class="stage${c.f.some(f=>f.k)?'':' norack'}" aria-hidden="true"></div></section>`).join('')}</div>
 <button id="learn-pause">Pause animation</button><div id="learn-bar"><button id="learn-back">Back</button><div id="learn-dots" aria-hidden="true">${CARDS.map(()=>'<i></i>').join('')}</div><button id="learn-next">Next</button></div>`;
 document.body.append(dlg);
@@ -72,15 +72,15 @@ let target=0;
 track.onscroll=()=>{const i=Math.round(track.scrollLeft/track.clientWidth);if(i===target)target=-1;if(target<0&&i!==at)show(i)};
 // A swipe takes over from a button-driven scroll.
 track.onpointerdown=track.onwheel=()=>{target=-1};
-function open(){stages.forEach((s,i)=>render(i,0,false));dlg.showModal();target=0;track.scrollLeft=0;show(0);$('learn-next').focus()}
+function open(){stages.forEach((s,i)=>render(i,0,false));dlg.showModal();target=0;track.scrollLeft=0;show(0);dlg.focus()}
 $('learn-next').onclick=()=>go(at+1);$('learn-back').onclick=()=>go(at-1);$('learn-x').onclick=()=>dlg.close();
 $('learn-pause').onclick=e=>{paused=!paused;e.target.textContent=paused?'Play animation':'Pause animation';tick()};
 dlg.onclick=e=>{if(e.target===dlg)dlg.close()};
-dlg.onclose=()=>{clearTimeout(timer);try{localStorage.setItem('gapword-learned','1')}catch{}};
+dlg.onclose=()=>clearTimeout(timer);
 // Keep keys away from the game underneath.
 dlg.onkeydown=e=>{e.stopPropagation();if(e.key==='ArrowRight'&&at<CARDS.length-1){e.preventDefault();go(at+1)}if(e.key==='ArrowLeft'){e.preventDefault();go(at-1)}};
 addEventListener('resize',()=>{if(dlg.open)track.scrollTo({left:at*track.clientWidth})});
 $('learn-open').onclick=open;
-let seen=false;try{seen=localStorage.getItem('gapword-learned')}catch{}
-if(!seen)open();
+// Show the cards on every visit; closing them leaves the New game screen.
+open();
 }

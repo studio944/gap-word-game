@@ -19,7 +19,7 @@
 .stage .rack .t{--s:min(38px,calc((100vw - 154px)/7))}.stage .rack .gone{visibility:hidden}.stage .rack .sp{width:12px}
 .note{display:grid;place-items:center;text-align:center;font-weight:700;line-height:1.25;padding:4px 12px}
 .pts{margin-left:8px;font-weight:800;font-size:20px;white-space:nowrap}
-.line3{background:rgba(255,255,255,.55);box-shadow:inset 8px 0 0 var(--p0);border-radius:18px;padding:12px 18px 16px}
+.line3{position:relative;isolation:isolate;gap:20px}.line3::before{content:'';position:absolute;z-index:-1;inset:18px calc(50% - 42px);background:var(--d0)}.line3 div{background:var(--d0);border-radius:13px;margin:-4px;padding:4px}.line3::after{content:'Line +5';position:absolute;top:36px;left:0;right:0;text-align:center;color:#fff;font-size:13px;line-height:20px;font-weight:800}
 .final{display:flex;gap:10px}.final span{color:#fff;border-radius:14px;padding:8px 18px;font-weight:800;font-size:34px;line-height:1.1}.final small{display:block;font-size:14px;font-weight:500}
 #learn-bar{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;padding:10px 18px 18px}
 #learn-bar button,#learn-x{min-height:46px;border-radius:23px;background:var(--soft);color:var(--ink);font-weight:700;padding:0 14px}

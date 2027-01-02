@@ -76,11 +76,11 @@ function open(){stages.forEach((s,i)=>render(i,0,false));dlg.showModal();target=
 $('learn-next').onclick=()=>go(at+1);$('learn-back').onclick=()=>go(at-1);$('learn-x').onclick=()=>dlg.close();
 $('learn-pause').onclick=e=>{paused=!paused;e.target.textContent=paused?'Play animation':'Pause animation';tick()};
 dlg.onclick=e=>{if(e.target===dlg)dlg.close()};
-dlg.onclose=()=>clearTimeout(timer);
+dlg.onclose=()=>{clearTimeout(timer);dispatchEvent(new Event('learned'))};
 // Keep keys away from the game underneath.
 dlg.onkeydown=e=>{e.stopPropagation();if(e.key==='ArrowRight'&&at<CARDS.length-1){e.preventDefault();go(at+1)}if(e.key==='ArrowLeft'){e.preventDefault();go(at-1)}};
 addEventListener('resize',()=>{if(dlg.open)track.scrollTo({left:at*track.clientWidth})});
 $('learn-open').onclick=open;
-// Show the cards on every visit; closing them leaves the New game screen.
+// Show the cards on every visit; closing them opens the New game screen.
 open();
 }

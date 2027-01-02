@@ -194,3 +194,7 @@ h1.logo{position:absolute;top:8px;transform:translateX(-50%);margin:0}h1 .lg{hei
 
 /* No game yet: no empty timer behind the tutorial. */
 #ring:has(#clock:empty){visibility:hidden}
+
+/* The tutorial, opened from the New game screen, stands alone. */
+#how{display:block;margin:14px auto 0;padding:10px 16px;border:0;background:none;color:inherit;font:inherit;font-size:15px;font-weight:700;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+body:has(#learn[open]) #setup{visibility:hidden}body:has(#learn[open]) #setup::backdrop{background:none}

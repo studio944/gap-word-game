@@ -52,7 +52,7 @@ const dlg=document.createElement('dialog');dlg.id='learn';dlg.tabIndex=-1;dlg.st
 dlg.innerHTML=`<div id="learn-top"><button id="learn-x" aria-label="Close">×</button></div><div id="learn-track">${CARDS.map((c,i)=>`<section class="card" aria-label="Card ${i+1} of ${CARDS.length}"><h2>${c.t}</h2><p>${c.p}</p><div class="stage${c.f.some(f=>f.k)?'':' norack'}" aria-hidden="true"></div></section>`).join('')}</div>
 <button id="learn-pause">Pause animation</button><div id="learn-bar"><button id="learn-back">Back</button><div id="learn-dots" aria-hidden="true">${CARDS.map(()=>'<i></i>').join('')}</div><button id="learn-next">Next</button></div>`;
 document.body.append(dlg);
-const track=$('learn-track'),stages=[...dlg.querySelectorAll('.stage')];
+const SEEN='claimthegap-learned',track=$('learn-track'),stages=[...dlg.querySelectorAll('.stage')];
 let at=0,frame=0,timer=0,paused=false;
 
 function render(ci,fi,move){const el=stages[ci],f=CARDS[ci].f[fi],old={};
@@ -76,11 +76,12 @@ function open(){stages.forEach((s,i)=>render(i,0,false));dlg.showModal();target=
 $('learn-next').onclick=()=>go(at+1);$('learn-back').onclick=()=>go(at-1);$('learn-x').onclick=()=>dlg.close();
 $('learn-pause').onclick=e=>{paused=!paused;e.target.textContent=paused?'Play animation':'Pause animation';tick()};
 dlg.onclick=e=>{if(e.target===dlg)dlg.close()};
-dlg.onclose=()=>{clearTimeout(timer);dispatchEvent(new Event('learned'))};
+dlg.onclose=()=>{clearTimeout(timer);try{localStorage.setItem(SEEN,'1')}catch{}dispatchEvent(new Event('learned'))};
 // Keep keys away from the game underneath.
 dlg.onkeydown=e=>{e.stopPropagation();if(e.key==='ArrowRight'&&at<CARDS.length-1){e.preventDefault();go(at+1)}if(e.key==='ArrowLeft'){e.preventDefault();go(at-1)}};
 addEventListener('resize',()=>{if(dlg.open)track.scrollTo({left:at*track.clientWidth})});
 $('learn-open').onclick=open;
-// Show the cards on every visit; closing them opens the New game screen.
-open();
+// Show the cards on the first visit only. After that they are behind the ? button and the New game screen's link.
+let seen=null;try{seen=localStorage.getItem(SEEN)}catch{}
+if(seen)dispatchEvent(new Event('learned'));else open();
 }
